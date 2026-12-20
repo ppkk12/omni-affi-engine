@@ -1,0 +1,35 @@
+{
+  "name": "omni-affi-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "1つのネタからカルーセルと縦型ショート動画を生成し、Instagram / YouTube Shorts へ投稿するパイプライン",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "cli": "tsx src/index.ts",
+    "run": "tsx src/index.ts run",
+    "dry": "tsx src/index.ts run --dry",
+    "preview": "tsx src/index.ts preview",
+    "doctor": "tsx src/index.ts doctor",
+    "youtube:auth": "tsx src/tools/youtube-auth.ts",
+    "bgm": "tsx src/tools/make-bgm.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dm:keywords": "tsx src/tools/dm-keywords.ts",
+    "analyze": "tsx src/index.ts analyze"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-jp": "^5.3.2",
+    "fast-xml-parser": "^5.12.1",
+    "playwright": "^1.66.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ig-dm-responder",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // 無料プランで使えるのは SQLite 版の Durable Object だけ
+  "durable_objects": { "bindings": [{ "name": "RESPONDER", "class_name": "Responder" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Responder"] }],
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "observability": { "enabled": true },
+  "vars": {
+    // 審査前で Webhook が届かない間は "true"。10分おきにコメントを確認する
+    "POLL_COMMENTS": "false",
+    // Meta の上限は750通/時。余裕を持たせる
+    "HOURLY_LIMIT": "200",
+    // 同じ人に同じ案件のリンクを再送しない日数
+    "REPEAT_DAYS": "30"
+  }
+}

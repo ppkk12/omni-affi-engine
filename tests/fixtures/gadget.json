@@ -1,0 +1,280 @@
+{
+ "offerId": "gadget-charger-sample",
+ "content": {
+  "carousel": {
+   "cover": {
+    "kicker": "ノートPCを持ち歩く人へ",
+    "title": "充電器を2個持つのは、もうやめていい",
+    "subtitle": "1台にまとめる前に知る弱点も"
+   },
+   "slides": [
+    {
+     "layout": "compare",
+     "heading": "カバンの中を比較",
+     "compare": {
+      "leftLabel": "今まで",
+      "rightLabel": "3ポート",
+      "rows": [
+       {
+        "label": "充電器",
+        "left": "2個",
+        "right": "1個"
+       },
+       {
+        "label": "コンセント",
+        "left": "2口",
+        "right": "1口"
+       }
+      ]
+     }
+    },
+    {
+     "layout": "number",
+     "heading": "この1台の最大出力",
+     "number": {
+      "value": "65",
+      "unit": "W",
+      "caption": "ノートPCも充電できる"
+     }
+    },
+    {
+     "layout": "bullets",
+     "heading": "買う前に知る弱点",
+     "items": [
+      "3口同時だと遅くなる",
+      "ケーブルは別売り"
+     ]
+    }
+   ]
+  },
+  "video": {
+   "title": "充電器を2個持ち歩いている人へ",
+   "scenes": [
+    {
+     "visual": {
+      "layout": "hook",
+      "heading": "充電器、2個も持ち歩いてる？"
+     },
+     "lines": [
+      {
+       "text": "その充電器、2つも\n持ち歩いていませんか",
+       "emphasis": [
+        "2つ"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "bullets",
+      "heading": "減らせる荷物",
+      "items": [
+       "ノートPCの充電器",
+       "スマホの充電器"
+      ]
+     },
+     "lines": [
+      {
+       "text": "カバンの中身は\nもっと減らせます",
+       "emphasis": [
+        "減らせます"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "number",
+      "heading": "この1台の最大出力",
+      "number": {
+       "value": "65",
+       "unit": "W",
+       "caption": "ノートPCも充電できる"
+      }
+     },
+     "lines": [
+      {
+       "text": "最大65Wなので\nノートPCも充電できます",
+       "emphasis": [
+        "65W"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "bullets",
+      "heading": "同時に挿せるもの",
+      "items": [
+       "ノートPC",
+       "スマホ",
+       "イヤホン"
+      ]
+     },
+     "lines": [
+      {
+       "text": "スマホとイヤホンも\nまとめて挿せます",
+       "emphasis": [
+        "まとめて"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "compare",
+      "heading": "カバンの中を比較",
+      "compare": {
+       "leftLabel": "今まで",
+       "rightLabel": "3ポート",
+       "rows": [
+        {
+         "label": "充電器",
+         "left": "2個",
+         "right": "1個"
+        },
+        {
+         "label": "コンセント",
+         "left": "2口",
+         "right": "1口"
+        }
+       ]
+      }
+     },
+     "lines": [
+      {
+       "text": "使うコンセントは\n1口だけで済みます",
+       "emphasis": [
+        "1口"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "hook",
+      "heading": "コンセントは1口あればいい"
+     },
+     "lines": [
+      {
+       "text": "カフェの席でも\n場所を取りません",
+       "emphasis": [
+        "カフェ"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "number",
+      "heading": "重さ",
+      "number": {
+       "value": "112",
+       "unit": "g",
+       "caption": "プラグは折りたたみ"
+      }
+     },
+     "lines": [
+      {
+       "text": "重さは約112グラムで\nプラグは畳めます",
+       "emphasis": [
+        "約112グラム"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "bullets",
+      "heading": "カバンの中で",
+      "items": [
+       "引っかからない",
+       "かさばりにくい"
+      ]
+     },
+     "lines": [
+      {
+       "text": "カバンの中で何かに\n引っかかりません",
+       "emphasis": [
+        "引っかかりません"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "hook",
+      "heading": "3口同時だと充電は遅くなる"
+     },
+     "lines": [
+      {
+       "text": "3口を同時に使うと\nノートPCは遅くなります",
+       "emphasis": [
+        "遅くなります"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "steps",
+      "heading": "買う前に確認",
+      "items": [
+       "手持ちのケーブル",
+       "端子の形"
+      ]
+     },
+     "lines": [
+      {
+       "text": "ケーブルは付かないので\n手持ちを使いましょう",
+       "emphasis": [
+        "付かない"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "number",
+      "heading": "価格",
+      "number": {
+       "value": "4,980",
+       "unit": "円",
+       "caption": "税込の価格"
+      }
+     },
+     "lines": [
+      {
+       "text": "価格は税込みで\n4,980円です",
+       "emphasis": [
+        "4,980円"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "hook",
+      "heading": "充電器が2つ以上ある人に向く"
+     },
+     "lines": [
+      {
+       "text": "充電器を2つ以上\n持つ人に向いています",
+       "emphasis": [
+        "2つ以上"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "caption": "ノートPC用とスマホ用、充電器を2つ持ち歩いていませんか。\n\n最大65Wの3ポートなら、1台にまとめられます。重さは約112gで、プラグは折りたたみ式です。\n\n3口を同時に使うとノートPCの充電は遅くなります。急いで充電したい時間が重なる人は、今の2個持ちのほうが合います。",
+  "hashtags": [
+   "充電器",
+   "ガジェット",
+   "ノートPC",
+   "カバンの中身",
+   "出張"
+  ]
+ }
+}

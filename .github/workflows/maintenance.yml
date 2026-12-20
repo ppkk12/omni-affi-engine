@@ -1,0 +1,49 @@
+name: maintenance
+
+# 反応データの収集と勝ちネタの判定、Instagramトークンの延長、古いメディアの削除
+on:
+  schedule:
+    # 毎日 5:41 (JST)。1日1回動かすと、どの投稿も公開から48〜72時間の間に1回測定される
+    - cron: '41 20 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: omni-state
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  maintain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # 順番待ちの間に data/ が更新されていても、最新の状態から始める
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: 反応の回収と分析
+        run: npx tsx src/index.ts analyze
+        env: &keys
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      - name: トークンの延長と掃除
+        # 分析が失敗しても、トークンの延長は止めない
+        if: ${{ !cancelled() }}
+        run: npx tsx src/index.ts maintain
+        env: *keys
+      - name: 履歴をコミット
+        if: always()
+        run: bash scripts/commit-state.sh

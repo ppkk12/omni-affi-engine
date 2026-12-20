@@ -1,0 +1,283 @@
+{
+ "offerId": "subsc-audit",
+ "content": {
+  "carousel": {
+   "cover": {
+    "kicker": "サブスクを放置している人へ",
+    "title": "アプリを消しても、課金は止まらない",
+    "subtitle": "解約する場所と、やめる前の注意"
+   },
+   "slides": [
+    {
+     "layout": "compare",
+     "heading": "消すのと解約は別",
+     "compare": {
+      "leftLabel": "アプリ削除",
+      "rightLabel": "解約",
+      "rows": [
+       {
+        "label": "課金",
+        "left": "続く",
+        "right": "止まる"
+       },
+       {
+        "label": "場所",
+        "left": "ホーム画面",
+        "right": "設定"
+       }
+      ]
+     }
+    },
+    {
+     "layout": "number",
+     "heading": "月980円のまま1年",
+     "number": {
+      "value": "11,760",
+      "unit": "円",
+      "caption": "放置して払う合計"
+     }
+    },
+    {
+     "layout": "steps",
+     "heading": "iPhoneの手順",
+     "items": [
+      "設定でユーザ名を押す",
+      "サブスクリプション",
+      "使わないものを解約"
+     ]
+    },
+    {
+     "layout": "bullets",
+     "heading": "やめる前の注意",
+     "items": [
+      "直接契約は一覧に出ない",
+      "再登録できない場合がある"
+     ]
+    }
+   ]
+  },
+  "video": {
+   "title": "アプリを消しても課金は止まらない。解約する場所はここ",
+   "scenes": [
+    {
+     "visual": {
+      "layout": "hook",
+      "heading": "アプリを消しても、課金は止まらない"
+     },
+     "lines": [
+      {
+       "text": "アプリを消しても\n課金は止まりません",
+       "emphasis": [
+        "止まりません"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "compare",
+      "heading": "消すのと解約は別",
+      "compare": {
+       "leftLabel": "アプリ削除",
+       "rightLabel": "解約",
+       "rows": [
+        {
+         "label": "課金",
+         "left": "続く",
+         "right": "止まる"
+        },
+        {
+         "label": "場所",
+         "left": "ホーム画面",
+         "right": "設定"
+        }
+       ]
+      }
+     },
+     "lines": [
+      {
+       "text": "止めるには設定から\n解約する必要があります",
+       "emphasis": [
+        "解約"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "number",
+      "heading": "月980円のまま1年",
+      "number": {
+       "value": "11,760",
+       "unit": "円",
+       "caption": "放置して払う合計"
+      }
+     },
+     "lines": [
+      {
+       "text": "月980円のサービスは\n一年で一万円を超えます",
+       "emphasis": [
+        "一万円"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "hook",
+      "heading": "見る場所は、スマホの中に1つ"
+     },
+     "lines": [
+      {
+       "text": "契約中のものは\nスマホで一覧にできます",
+       "emphasis": [
+        "一覧"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "steps",
+      "heading": "iPhoneの場合",
+      "items": [
+       "設定を開く",
+       "ユーザ名を押す"
+      ]
+     },
+     "lines": [
+      {
+       "text": "iPhoneなら設定から\nユーザー名を押します",
+       "emphasis": [
+        "設定"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "bullets",
+      "heading": "次に押すのはここ",
+      "items": [
+       "サブスクリプション",
+       "契約中のものが並ぶ"
+      ]
+     },
+     "lines": [
+      {
+       "text": "サブスクリプションに\n契約中のものが並びます",
+       "emphasis": [
+        "サブスクリプション"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "steps",
+      "heading": "Androidの場合",
+      "items": [
+       "Google Playを開く",
+       "定期購入を見る"
+      ]
+     },
+     "lines": [
+      {
+       "text": "Androidなら\nプレイストアの定期購入です",
+       "emphasis": [
+        "定期購入"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "hook",
+      "heading": "使っていないものを解約する"
+     },
+     "lines": [
+      {
+       "text": "使っていないものを\nその場で解約できます",
+       "emphasis": [
+        "解約"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "bullets",
+      "heading": "解約したあと",
+      "items": [
+       "支払い済みの期間は使える",
+       "次の請求は止まる"
+      ]
+     },
+     "lines": [
+      {
+       "text": "グーグルプレイなら\n払った期間は使えます",
+       "emphasis": [
+        "払った期間"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "bullets",
+      "heading": "一覧に出ないもの",
+      "items": [
+       "サイトで直接契約した分",
+       "別のアカウントの分"
+      ]
+     },
+     "lines": [
+      {
+       "text": "ただし直接契約した分は\nこの一覧に出ません",
+       "emphasis": [
+        "出ません"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "hook",
+      "heading": "やめると再登録できないものもある"
+     },
+     "lines": [
+      {
+       "text": "一度やめると再登録が\nできないものもあります",
+       "emphasis": [
+        "再登録"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "hook",
+      "heading": "まず一覧だけ開いてみる"
+     },
+     "lines": [
+      {
+       "text": "今日は一覧を開いて\n一つ見直せば十分です",
+       "emphasis": [
+        "一つ"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "caption": "アプリを消しただけだと、サブスクの支払いは続きます。\n\niPhoneは設定のユーザ名から、AndroidはGoogle Playの定期購入から、契約中のものを一覧で見られます。月980円でも1年で11,760円です。\n\nサイトで直接契約したものは一覧に出ないので、カードの明細も一緒に見てください。再登録できないサービスもあるため、迷うものは急いで消さなくて大丈夫です。",
+  "hashtags": [
+   "サブスク",
+   "固定費削減",
+   "節約術",
+   "解約",
+   "iPhone",
+   "Android"
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+name: publish
+
+# Discord の承認待ち通知から開く、人間用の操作画面
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: '操作'
+        type: choice
+        options: [approve, reject, resume]
+        default: approve
+      id:
+        description: '下書きID（Discord に表示。resume では不要）'
+        type: string
+        default: ''
+
+concurrency:
+  group: omni-state
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # 順番待ちの間に data/ が更新されていても、最新の状態から始める
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: 実行
+        # 入力値はシェルに直接展開せず、環境変数で渡す
+        run: |
+          case "$ACTION" in
+            approve) npx tsx src/index.ts publish --id "$DRAFT_ID" ;;
+            reject)  npx tsx src/index.ts reject --id "$DRAFT_ID" ;;
+            resume)  npx tsx src/index.ts resume ;;
+          esac
+        env:
+          ACTION: ${{ inputs.action }}
+          DRAFT_ID: ${{ inputs.id }}
+          MODE: ${{ vars.MODE }}
+          CHANNELS: ${{ vars.CHANNELS }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+          COMMENT_DM: ${{ vars.COMMENT_DM }}
+          GITHUB_TOKEN: ${{ github.token }}
+          OFFERS_JSON: ${{ secrets.OFFERS_JSON }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      - name: 履歴をコミット
+        if: always()
+        run: bash scripts/commit-state.sh

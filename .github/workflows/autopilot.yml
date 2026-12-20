@@ -1,0 +1,94 @@
+name: autopilot
+
+on:
+  schedule:
+    # 投稿は日本時間 7:30 と 19:30。定期実行は遅れることがあるので43分前に起動し、
+    # 作り終えてから時刻まで待って投稿する（src/slot.ts）
+    - cron: '47 21 * * *' # 6:47 (JST) 朝: Instagram カルーセル
+    - cron: '47 9 * * *' # 18:47 (JST) 夜: Instagram Reels と YouTube Shorts
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: '投稿先（all は使える投稿先すべて）'
+        type: choice
+        options: [all, morning, evening]
+        default: all
+      dry:
+        description: '生成だけ行い、投稿しない'
+        type: boolean
+        default: false
+
+# 状態ファイルを同時に書き換えないよう、全ワークフローで1つずつ実行する
+concurrency:
+  group: omni-state
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # 順番待ちの間に data/ が更新されていても、最新の状態から始める
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: FFmpeg と音声合成
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          pip install -q -r requirements.txt
+      - run: npm ci
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Playwright
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: 生成と投稿
+        run: npx tsx src/index.ts run ${DRY:+--dry}
+        env:
+          DRY: ${{ inputs.dry && '1' || '' }}
+          SLOT: ${{ github.event.schedule == '47 21 * * *' && 'morning' || github.event.schedule == '47 9 * * *' && 'evening' || inputs.slot != 'all' && inputs.slot || '' }}
+          MODE: ${{ vars.MODE }}
+          CHANNELS: ${{ vars.CHANNELS }}
+          BRAND_NAME: ${{ vars.BRAND_NAME }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+          COMMENT_DM: ${{ vars.COMMENT_DM }}
+          TTS_PROVIDERS: ${{ vars.TTS_PROVIDERS }}
+          RAKUTEN_REFERER: ${{ vars.RAKUTEN_REFERER }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OFFERS_JSON: ${{ secrets.OFFERS_JSON }}
+          RAKUTEN_APPLICATION_ID: ${{ secrets.RAKUTEN_APPLICATION_ID }}
+          RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+      - name: 生成物を保存（dry のとき）
+        if: inputs.dry
+        uses: actions/upload-artifact@v7
+        with:
+          name: preview
+          path: out/
+          retention-days: 3
+      - name: 履歴をコミット
+        if: always() && !inputs.dry
+        run: bash scripts/commit-state.sh

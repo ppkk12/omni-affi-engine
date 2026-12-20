@@ -1,0 +1,476 @@
+{
+  "categories": {
+    "ai": {
+      "label": "AIツール",
+      "theme": "dark",
+      "accent": "#22D3EE",
+      "voice": "ja-JP-KeitaNeural",
+      "youtubeCategoryId": "28"
+    },
+    "saving": {
+      "label": "サブスク節約",
+      "theme": "dark",
+      "accent": "#A3E635",
+      "voice": "ja-JP-KeitaNeural",
+      "youtubeCategoryId": "26"
+    },
+    "vpn": {
+      "label": "VPN",
+      "theme": "dark",
+      "accent": "#22D3EE",
+      "voice": "ja-JP-KeitaNeural",
+      "youtubeCategoryId": "28"
+    },
+    "time": {
+      "label": "時短ワザ",
+      "theme": "dark",
+      "accent": "#A3E635",
+      "voice": "ja-JP-KeitaNeural",
+      "youtubeCategoryId": "26"
+    }
+  },
+  "offers": [
+    {
+      "id": "subsc-audit",
+      "status": "active",
+      "purpose": "reach",
+      "name": "サブスクの棚卸し",
+      "category": "saving",
+      "summary": "スマホのアプリストア経由で契約したサブスクを一覧で確認し、使っていないものを解約する手順",
+      "targetAudience": "使っていないサブスクがありそうだが、何を契約したか覚えていない人",
+      "facts": [
+        "月額980円のサービスは1年で11,760円になる",
+        "iPhoneは設定アプリでユーザ名を開き、サブスクリプションから一覧の確認と解約ができる",
+        "AndroidはGoogle Playの定期購入から一覧の確認と解約ができる",
+        "Google Playではアプリをアンインストールしても定期購入は解約されない",
+        "Google Playでは解約しても支払い済みの期間は使える"
+      ],
+      "merits": [
+        "契約中のものを一覧で見られる",
+        "その場で解約まで進める",
+        "何にいくら払っているか分かる"
+      ],
+      "demerits": [
+        "アプリストアを通さず直接契約したサービスは、この一覧に出ない",
+        "一度やめると再登録できないサービスもある"
+      ],
+      "appealPoints": [
+        "アプリを消しても課金は止まらない",
+        "月額を年額に直すと見え方が変わる"
+      ],
+      "keywords": [
+        "サブスク",
+        "定額",
+        "月額",
+        "解約",
+        "課金",
+        "iPhone",
+        "Android",
+        "App Store",
+        "Google Play",
+        "値上げ"
+      ],
+      "experienceNotes": [],
+      "prohibitedClaims": [],
+      "factsCheckedAt": "2026-12-20"
+    },
+    {
+      "id": "prime-yearly",
+      "status": "active",
+      "purpose": "reach",
+      "name": "Amazonプライムの月払いと年払いの比較",
+      "category": "saving",
+      "summary": "Amazonプライムの会費を月額プランと年額プランで比べ、どちらが得かを利用期間で判断する",
+      "targetAudience": "Amazonプライムを月払いのまま続けている人",
+      "facts": [
+        "月額プランは600円（税込）",
+        "年額プランは5,900円（税込）",
+        "月額プランを12か月続けると7,200円",
+        "年額プランにすると1年で1,300円安い",
+        "月額プランでも9か月で5,400円、10か月で6,000円になり、10か月目で年額を上回る"
+      ],
+      "merits": [
+        "1年使うなら年額のほうが1,300円安い",
+        "支払いが年1回で済む"
+      ],
+      "demerits": [
+        "使うのが9か月以下なら月額のほうが安い",
+        "年額は最初に5,900円をまとめて払う"
+      ],
+      "appealPoints": [
+        "払い方を変えるだけで、使えるサービスは同じ",
+        "10か月が分かれ目"
+      ],
+      "keywords": [
+        "Amazon",
+        "プライム",
+        "会費",
+        "値上げ",
+        "サブスク",
+        "年額",
+        "月額",
+        "送料",
+        "Prime Video"
+      ],
+      "experienceNotes": [],
+      "prohibitedClaims": [
+        "Amazonの公式アカウントや提携先と誤解される表現"
+      ],
+      "factsCheckedAt": "2026-12-20"
+    },
+    {
+      "id": "google-storage",
+      "status": "active",
+      "purpose": "reach",
+      "name": "Googleの無料15GBの使い方",
+      "category": "saving",
+      "summary": "Gmail・Googleドライブ・Googleフォトで共有する無料15GBが埋まる前に、見直す順番と有料プランの条件を知る",
+      "targetAudience": "Googleの容量不足の通知が出て、課金するか迷っている人",
+      "facts": [
+        "無料の15GBはGmailとGoogleドライブとGoogleフォトで共有",
+        "上限を超えるとGoogleフォトに新しい写真と動画をバックアップできない",
+        "上限を超えるとGmailの送受信に影響することがある",
+        "上限を超えた状態が2年以上続くとコンテンツが削除される可能性がある",
+        "有料のBasicプランは100GBで月額290円",
+        "月額290円は1年で3,480円"
+      ],
+      "merits": [
+        "先に不要なデータを消せば、無料のまま使い続けられる場合がある",
+        "ストレージ管理ツールで空き容量を増やせる"
+      ],
+      "demerits": [
+        "写真を消すと元に戻せなくなるので、先に端末へ保存しておく手間がかかる",
+        "メールも同じ15GBを使うため、写真だけ消しても足りないことがある"
+      ],
+      "appealPoints": [
+        "課金する前に見る場所がある",
+        "290円を払うほうが早い人もいる"
+      ],
+      "keywords": [
+        "Google",
+        "Gmail",
+        "Googleフォト",
+        "ドライブ",
+        "容量",
+        "ストレージ",
+        "バックアップ",
+        "クラウド",
+        "写真"
+      ],
+      "experienceNotes": [],
+      "prohibitedClaims": [],
+      "factsCheckedAt": "2026-12-20"
+    },
+    {
+      "id": "office-web",
+      "status": "active",
+      "purpose": "reach",
+      "name": "ブラウザ版のWord・Excel・PowerPoint",
+      "category": "saving",
+      "summary": "無料のMicrosoftアカウントで、ブラウザからWord・Excel・PowerPointを使う方法",
+      "targetAudience": "たまにしかOfficeを使わないのに、有料プランを契約しようとしている人",
+      "facts": [
+        "Web版のWordとExcelとPowerPointは無料で使える",
+        "無料のMicrosoftアカウントがあれば使える",
+        "OneDriveの無料容量は5GB",
+        "複数人での同時編集ができる"
+      ],
+      "merits": [
+        "インストールせずに使える",
+        "ファイルの共有と同時編集ができる"
+      ],
+      "demerits": [
+        "ブラウザで使うため、ネットにつながらない場所では作業しにくい",
+        "保存先の無料容量は5GBで、写真まで置くとすぐ足りなくなる",
+        "デスクトップ版より使える機能が少ない"
+      ],
+      "appealPoints": [
+        "月に数回の編集なら、契約する前に無料版で足りるか試せる"
+      ],
+      "keywords": [
+        "Microsoft",
+        "Office",
+        "Excel",
+        "Word",
+        "PowerPoint",
+        "Microsoft 365",
+        "Copilot",
+        "表計算",
+        "値上げ"
+      ],
+      "experienceNotes": [],
+      "prohibitedClaims": [],
+      "factsCheckedAt": "2026-12-20"
+    },
+    {
+      "id": "gemini-notebook",
+      "status": "active",
+      "purpose": "reach",
+      "name": "Gemini Notebook（旧NotebookLM）の無料版",
+      "category": "ai",
+      "summary": "手持ちの資料を読み込ませて、その内容について質問できるGoogleのAIノート",
+      "targetAudience": "長いPDFや資料を読む時間がなく、要点だけ先に知りたい人",
+      "facts": [
+        "無料で使える",
+        "無料版のノートブックは1人100件まで",
+        "無料版で入れられる資料は1つのノートブックに50件まで",
+        "読み込ませた資料の内容について質問できる",
+        "以前の名前はNotebookLM"
+      ],
+      "merits": [
+        "資料をまとめて入れて、知りたい所だけ質問できる",
+        "無料の範囲でも多くの資料を扱える"
+      ],
+      "demerits": [
+        "答えが間違っていることもあるので、元の資料で確かめる必要がある",
+        "会社の資料は、外部サービスに入れてよいか社内ルールの確認がいる"
+      ],
+      "appealPoints": [
+        "全部読む前に、読むべき所の見当がつく"
+      ],
+      "keywords": [
+        "AI",
+        "NotebookLM",
+        "Gemini",
+        "Google",
+        "要約",
+        "PDF",
+        "資料",
+        "生成AI",
+        "ノート",
+        "勉強"
+      ],
+      "experienceNotes": [],
+      "prohibitedClaims": [
+        "精度の数値を断定する表現"
+      ],
+      "factsCheckedAt": "2026-12-20"
+    },
+    {
+      "id": "bitwarden-free",
+      "status": "active",
+      "purpose": "reach",
+      "name": "Bitwardenの無料プラン",
+      "category": "time",
+      "summary": "パスワードを1か所に保存し、スマホとPCで自動入力できるパスワード管理アプリ",
+      "targetAudience": "同じパスワードを使い回している人、毎回「パスワードを忘れた」を押している人",
+      "facts": [
+        "無料プランでもデバイス数とパスワード数は無制限",
+        "スマホとPCとブラウザで使える",
+        "無料プランでも別の1人と共有できる",
+        "有料のプレミアムは年額19.80ドル",
+        "マスターパスワードは運営側でも確認や再設定ができない"
+      ],
+      "merits": [
+        "覚えるパスワードが1つで済む",
+        "端末を何台使っても無料の範囲で足りる"
+      ],
+      "demerits": [
+        "マスターパスワードを忘れると、運営側でも再設定できない",
+        "ファイルの添付などは有料プランの機能"
+      ],
+      "appealPoints": [
+        "再設定メールを待つ時間がなくなる"
+      ],
+      "keywords": [
+        "パスワード",
+        "セキュリティ",
+        "情報漏えい",
+        "不正アクセス",
+        "パスキー",
+        "二段階認証",
+        "フィッシング",
+        "アプリ"
+      ],
+      "experienceNotes": [],
+      "prohibitedClaims": [
+        "安全性を保証する表現"
+      ],
+      "factsCheckedAt": "2026-12-20"
+    },
+    {
+      "id": "proton-vpn-free",
+      "status": "active",
+      "purpose": "reach",
+      "name": "Proton VPNの無料プラン",
+      "category": "vpn",
+      "summary": "データ量の制限がない無料のVPN。外出先のWi-Fiで通信を暗号化する",
+      "targetAudience": "カフェや駅のWi-Fiを使うが、VPNにお金を払うほどか迷っている人",
+      "facts": [
+        "無料プランはデータ量と時間の制限がない",
+        "無料プランで使えるのは1台",
+        "無料プランに広告は出ない",
+        "有料プランは最大10台まで同時に接続できる",
+        "接続する国を110か国以上から選べるのは有料プラン"
+      ],
+      "merits": [
+        "登録すれば無料のまま使い続けられる",
+        "データ量を気にせず使える"
+      ],
+      "demerits": [
+        "無料プランは1台だけなので、スマホとPCの同時利用には足りない",
+        "無料プランでは接続先の国を自由に選べない"
+      ],
+      "appealPoints": [
+        "まず無料で使い、足りなくなってから有料を考えられる"
+      ],
+      "keywords": [
+        "VPN",
+        "Wi-Fi",
+        "セキュリティ",
+        "暗号化",
+        "プライバシー",
+        "フリーWi-Fi",
+        "通信",
+        "海外",
+        "情報漏えい"
+      ],
+      "experienceNotes": [],
+      "prohibitedClaims": [
+        "匿名性や安全性を保証する表現",
+        "海外の動画配信が見られるという表現"
+      ],
+      "factsCheckedAt": "2026-12-20"
+    },
+    {
+      "id": "win-clipboard",
+      "status": "active",
+      "purpose": "reach",
+      "name": "Windowsのクリップボード履歴",
+      "category": "time",
+      "summary": "コピーした内容を25件までさかのぼって貼り付けられる、Windowsの標準機能",
+      "targetAudience": "コピーと貼り付けのたびに、2つの画面を行ったり来たりしている人",
+      "facts": [
+        "WindowsキーとVキーで開く",
+        "最初の1回だけ有効にする操作がいる",
+        "履歴に残るのは25件まで",
+        "1件のサイズは4MBまで",
+        "パソコンを再起動すると、ピン留めしたもの以外は消える",
+        "Windows 11で使える"
+      ],
+      "merits": [
+        "先にまとめてコピーして、あとで順番に貼れる",
+        "よく使う文章はピン留めで残せる",
+        "追加のアプリがいらない"
+      ],
+      "demerits": [
+        "パスワードをコピーすると履歴に残るので、共用のパソコンでは危ない",
+        "再起動すると、ピン留めしていない履歴は消える"
+      ],
+      "appealPoints": [
+        "ソフトを入れずに今日から使える"
+      ],
+      "keywords": [
+        "Windows",
+        "パソコン",
+        "ショートカット",
+        "コピペ",
+        "クリップボード",
+        "時短",
+        "仕事術",
+        "Microsoft",
+        "テレワーク"
+      ],
+      "experienceNotes": [],
+      "prohibitedClaims": [],
+      "factsCheckedAt": "2026-12-20"
+    },
+    {
+      "id": "win-snip-ocr",
+      "status": "active",
+      "purpose": "reach",
+      "name": "Snipping Toolの文字読み取り",
+      "category": "time",
+      "summary": "画面を切り取って、画像の中の文字をそのままコピーできるWindowsの標準アプリ",
+      "targetAudience": "画像やPDFの文字を、見ながら手で打ち直している人",
+      "facts": [
+        "WindowsキーとShiftキーとSキーで画面を切り取れる",
+        "テキストアクションを押すと画像の文字をコピーできる",
+        "文字の読み取りは端末の中で行われる",
+        "表は、表の形のままコピーできる",
+        "Windowsの標準アプリ"
+      ],
+      "merits": [
+        "打ち直しがいらない",
+        "画像を外部のサイトに送らなくてよい",
+        "表も形を保って貼り付けられる"
+      ],
+      "demerits": [
+        "手書きや小さい文字は読み間違えることがあり、数字は見直しが必要",
+        "コピー禁止の資料では、使う前に利用条件の確認がいる"
+      ],
+      "appealPoints": [
+        "アプリを足さずに打ち直しをなくせる"
+      ],
+      "keywords": [
+        "Windows",
+        "OCR",
+        "文字起こし",
+        "スクリーンショット",
+        "パソコン",
+        "PDF",
+        "時短",
+        "Microsoft",
+        "仕事術"
+      ],
+      "experienceNotes": [],
+      "prohibitedClaims": [
+        "読み取り精度の数値を断定する表現"
+      ],
+      "factsCheckedAt": "2026-12-20"
+    },
+    {
+      "id": "ai-minutes-sample",
+      "status": "sample",
+      "name": "AI議事録ツール（サンプル）",
+      "category": "ai",
+      "payoutYen": 8000,
+      "affiliateUrl": "https://example.com/aff/ai-minutes",
+      "profileLinkId": "01",
+      "commentDm": {
+        "keyword": "議事録"
+      },
+      "summary": "会議を録音すると、文字起こしと要約とToDoの抽出まで自動で行うクラウドサービス",
+      "targetAudience": "週3回以上の会議があり、議事録を自分で書いている20〜30代の会社員",
+      "facts": [
+        "有料プランは月額1,480円（税込）",
+        "無料プランは月300分まで文字起こしできる",
+        "60分の会議の要約が約3分で完成する",
+        "ZoomとGoogle MeetとTeamsに対応",
+        "話者を自動で分けて表示する",
+        "要約は手動で編集できる"
+      ],
+      "merits": [
+        "会議中にメモを取らなくてよい",
+        "ToDoと担当者が一覧で残る",
+        "聞き逃した部分を後から検索できる"
+      ],
+      "demerits": [
+        "専門用語や人名は手直しが必要",
+        "録音には参加者の同意がいる",
+        "無料プランは分数の上限がある"
+      ],
+      "appealPoints": [
+        "会議後の議事録作業をなくせる",
+        "無料プランで自分の会議に合うか試せる"
+      ],
+      "keywords": [
+        "AI",
+        "議事録",
+        "文字起こし",
+        "会議",
+        "要約",
+        "生成AI",
+        "業務効率",
+        "Zoom",
+        "Teams",
+        "残業"
+      ],
+      "experienceNotes": [],
+      "prohibitedClaims": [
+        "文字起こし精度の数値を断定する表現"
+      ],
+      "factsCheckedAt": "2026-12-20"
+    }
+  ]
+}

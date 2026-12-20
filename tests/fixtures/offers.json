@@ -1,0 +1,89 @@
+{
+  "categories": {
+    "ai": { "label": "AIツール", "theme": "dark", "accent": "#5BE7C4", "voice": "ja-JP-KeitaNeural", "youtubeCategoryId": "28" },
+    "gadget": { "label": "ガジェット", "theme": "light", "accent": "#E5482D", "voice": "ja-JP-KeitaNeural", "youtubeCategoryId": "28" },
+    "beauty": { "label": "メンズ美容", "theme": "light", "accent": "#1F6F5C", "voice": "ja-JP-NanamiNeural", "youtubeCategoryId": "26", "pharmaRules": true },
+    "vpn": { "label": "VPN", "theme": "dark", "accent": "#FFB547", "voice": "ja-JP-KeitaNeural", "youtubeCategoryId": "28" },
+    "vod": { "label": "動画配信", "theme": "dark", "accent": "#FF6B6B", "voice": "ja-JP-NanamiNeural", "youtubeCategoryId": "24" }
+  },
+  "offers": [
+    {
+      "id": "ai-minutes-sample",
+      "status": "sample",
+      "name": "AI議事録ツール（サンプル）",
+      "category": "ai",
+      "payoutYen": 8000,
+      "affiliateUrl": "https://example.com/aff/ai-minutes",
+      "profileLinkId": "01",
+      "commentDm": { "keyword": "議事録" },
+      "summary": "会議を録音すると、文字起こしと要約とToDoの抽出まで自動で行うクラウドサービス",
+      "targetAudience": "週3回以上の会議があり、議事録を自分で書いている20〜30代の会社員",
+      "facts": [
+        "有料プランは月額1,480円（税込）",
+        "無料プランは月300分まで文字起こしできる",
+        "60分の会議の要約が約3分で完成する",
+        "ZoomとGoogle MeetとTeamsに対応",
+        "話者を自動で分けて表示する",
+        "要約は手動で編集できる"
+      ],
+      "merits": ["会議中にメモを取らなくてよい", "ToDoと担当者が一覧で残る", "聞き逃した部分を後から検索できる"],
+      "demerits": ["専門用語や人名は手直しが必要", "録音には参加者の同意がいる", "無料プランは分数の上限がある"],
+      "appealPoints": ["会議後の議事録作業をなくせる", "無料プランで自分の会議に合うか試せる"],
+      "keywords": ["AI", "議事録", "文字起こし", "会議", "要約", "生成AI", "業務効率", "Zoom", "Teams", "残業"],
+      "experienceNotes": [],
+      "prohibitedClaims": ["文字起こし精度の数値を断定する表現"],
+      "factsCheckedAt": "2026-12-20"
+    },
+    {
+      "id": "gadget-charger-sample",
+      "status": "sample",
+      "name": "3ポート急速充電器（サンプル）",
+      "category": "gadget",
+      "payoutYen": 600,
+      "affiliateUrl": "https://example.com/aff/charger",
+      "profileLinkId": "02",
+      "summary": "ノートPCとスマホとイヤホンを1台で同時に充電できる小型の充電器",
+      "targetAudience": "ノートPCとスマホを毎日持ち歩き、充電器を2つ以上カバンに入れている人",
+      "facts": [
+        "最大出力は65W",
+        "USB-Cが2口とUSB-Aが1口の合計3口",
+        "重さは約112g",
+        "価格は4,980円（税込）",
+        "プラグは折りたたみ式",
+        "3口を同時に使うと出力は分配される"
+      ],
+      "merits": ["持ち歩く充電器を1台に減らせる", "コンセントを1口しか使わない", "プラグがカバンの中で引っかからない"],
+      "demerits": ["3口同時だとノートPCの充電は遅くなる", "充電ケーブルは付属しない", "高負荷時は本体が温かくなる"],
+      "appealPoints": ["カバンの中の充電器が1つで済む", "カフェでコンセント1口でも足りる"],
+      "keywords": ["充電器", "USB-C", "急速充電", "ノートPC", "スマホ", "iPhone", "MacBook", "ガジェット", "持ち運び", "出張"],
+      "experienceNotes": [],
+      "prohibitedClaims": [],
+      "factsCheckedAt": "2026-12-20"
+    },
+    {
+      "id": "beauty-allinone-sample",
+      "status": "sample",
+      "name": "メンズ用オールインワンジェル（サンプル）",
+      "category": "beauty",
+      "payoutYen": 3500,
+      "affiliateUrl": "https://example.com/aff/allinone",
+      "profileLinkId": "03",
+      "summary": "化粧水と乳液とクリームの役割を1本にまとめた男性用の保湿ジェル（化粧品）",
+      "targetAudience": "洗顔後に何もつけていない、または面倒で続かない20〜40代の男性",
+      "facts": [
+        "初回は1,980円（税込）、2回目以降は3,960円（税込）の定期購入",
+        "定期の回数縛りはなく、次回発送の10日前までに解約できる",
+        "1本で約30日分",
+        "ポンプ式で1回2プッシュ",
+        "香料は無添加"
+      ],
+      "merits": ["洗顔後の手順が1つで終わる", "ポンプ式で片手で使える", "香りが残らない"],
+      "demerits": ["2回目から価格が上がる", "解約の連絡は発送の10日前までに必要", "乾燥が強い人は1本では物足りない場合がある"],
+      "appealPoints": ["洗面台のボトルが1本で済む", "面倒で続かなかった人でも手順が少ない"],
+      "keywords": ["メンズ美容", "スキンケア", "保湿", "乾燥", "オールインワン", "ひげ剃り", "洗顔", "身だしなみ", "化粧水"],
+      "experienceNotes": [],
+      "prohibitedClaims": ["シミ・シワ・ニキビへの作用", "肌質が変わるという表現", "医師や専門家の推薦"],
+      "factsCheckedAt": "2026-12-20"
+    }
+  ]
+}

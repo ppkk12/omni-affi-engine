@@ -1,0 +1,133 @@
+/* カルーセル(1080x1350)と動画背景(1080x1920)で共用するデザイン。
+   文字サイズはすべて --s に比例し、はみ出したときは Visual QA が --s を下げる。 */
+:root { --s: 1.15; --pad: 84px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP Variable', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  word-break: auto-phrase;
+  line-break: strict;
+  overflow-wrap: anywhere;
+  font-feature-settings: 'palt';
+  -webkit-font-smoothing: antialiased;
+}
+.theme-dark  { --bg: #070b16; --ink: #ffffff; --sub: #a3aec4; --line: #25304a; --raise: #111a2f; }
+.theme-light { --bg: #f5f4ef; --ink: #16181c; --sub: #5d626b; --line: #d5d3ca; --raise: #ffffff; }
+body[data-transparent] { background: transparent; }
+
+.frame { position: relative; display: grid; overflow: hidden; background: var(--bg); }
+.feed  { width: 1080px; height: 1350px; grid-template-rows: auto minmax(0, 1fr) auto; padding: 72px var(--pad) 64px; }
+.short { width: 1080px; height: 1920px; grid-template-rows: auto minmax(0, 1fr); padding: 190px var(--pad) 1000px; }
+
+/* ---- 上部 ---- */
+.top { display: flex; justify-content: space-between; align-items: center; font-size: 30px; font-weight: 700; color: var(--sub); }
+.pr { border: 3px solid currentColor; border-radius: 6px; padding: 2px 14px 4px; font-size: 28px; font-weight: 800; letter-spacing: .04em; color: var(--ink); }
+
+/* ---- 本体 ---- */
+.fit { min-height: 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--s) * 44px); }
+.short .fit { gap: calc(var(--s) * 30px); }
+h1, h2 { font-weight: 900; text-wrap: balance; letter-spacing: -.01em; }
+h1 { font-size: calc(var(--s) * 112px); line-height: 1.22; }
+h2 { font-size: calc(var(--s) * 68px); line-height: 1.3; }
+.short h1 { font-size: calc(var(--s) * 108px); }
+.short h2 { font-size: calc(var(--s) * 62px); }
+
+/* 箇条書き・手順 */
+ul { list-style: none; }
+li { display: grid; grid-template-columns: calc(var(--s) * 84px) 1fr; align-items: center; padding: calc(var(--s) * 32px) 0; border-top: 3px solid var(--line); font-size: calc(var(--s) * 52px); font-weight: 700; line-height: 1.4; }
+li:last-child { border-bottom: 3px solid var(--line); }
+.short li { font-size: calc(var(--s) * 48px); padding: calc(var(--s) * 22px) 0; }
+li svg { width: calc(var(--s) * 46px); height: calc(var(--s) * 46px); stroke: var(--accent); }
+li b { font-size: calc(var(--s) * 60px); font-weight: 900; line-height: 1; color: var(--accent); }
+
+/* 比較表 */
+table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+th, td { text-align: center; padding: calc(var(--s) * 28px) 14px; line-height: 1.3; }
+.short th, .short td { padding: calc(var(--s) * 20px) 12px; }
+col.label { width: 24%; }
+thead th { font-size: calc(var(--s) * 36px); font-weight: 800; color: var(--sub); }
+thead th.win { background: var(--accent); color: var(--on-accent); border-radius: 16px 16px 0 0; }
+tbody th { font-size: calc(var(--s) * 36px); font-weight: 700; color: var(--sub); text-align: left; padding-left: 0; }
+tbody td { font-size: calc(var(--s) * 44px); font-weight: 700; color: var(--sub); }
+tbody td.win { background: var(--raise); color: var(--ink); font-size: calc(var(--s) * 50px); font-weight: 900; border: solid var(--accent); border-width: 0 5px; }
+tbody tr:last-child td.win { border-bottom-width: 5px; border-radius: 0 0 16px 16px; }
+tbody tr + tr > * { border-top: 3px solid var(--line); }
+tbody tr + tr > td.win { border-top: 3px solid var(--line); }
+
+/* 大きな数字 */
+.figure { display: flex; align-items: baseline; gap: 18px; color: var(--accent); white-space: nowrap; font-weight: 900; line-height: 1; }
+.figure .v { font-size: calc(var(--s) * 270px); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.figure .u { font-size: calc(var(--s) * 96px); }
+.short .figure .v { font-size: calc(var(--s) * 230px); }
+.cap { font-size: calc(var(--s) * 52px); font-weight: 700; line-height: 1.45; }
+
+/* ---- 下部 ---- */
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 40px; font-size: 28px; font-weight: 700; color: var(--sub); }
+.dots { display: flex; gap: 10px; }
+.dots i { width: 44px; height: 8px; border-radius: 4px; background: var(--line); }
+.dots i.on { background: var(--accent); }
+
+/* ---- 表紙 ---- */
+.cover { grid-template-rows: auto minmax(0, 1fr) 320px; padding-bottom: 0; }
+.cover .fit { gap: calc(var(--s) * 36px); }
+.kicker { font-size: calc(var(--s) * 46px); font-weight: 800; color: var(--accent); line-height: 1.4; }
+.panel { margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+.panel p { font-size: 50px; font-weight: 800; line-height: 1.4; text-wrap: balance; }
+.panel svg { flex: none; width: 108px; height: 108px; stroke: var(--on-accent); }
+
+/* ---- 最終枚 ---- */
+.cta { background: var(--accent); color: var(--on-accent); }
+.cta .top, .cta .pr, .cta .foot { color: var(--on-accent); }
+.cta .save { width: calc(var(--s) * 150px); height: calc(var(--s) * 150px); stroke: var(--on-accent); }
+.cta .link { font-size: calc(var(--s) * 54px); font-weight: 800; line-height: 1.5; border-top: 4px solid var(--on-accent); padding-top: calc(var(--s) * 40px); }
+.cta .dots i { background: color-mix(in srgb, var(--on-accent) 30%, transparent); }
+.cta .dots i.on { background: var(--on-accent); }
+
+/* ---- 動画の下部。各SNSのボタンや説明文が重なる領域なので文字は置かない ---- */
+.base { position: absolute; inset: auto 0 0; height: 400px; background: var(--accent); }
+
+/* ---- テロップ（透過PNG） ---- */
+.telop { width: 960px; height: 400px; margin: 0 60px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+.telop p { font-size: calc(var(--s) * 74px); font-weight: 900; line-height: 1.34; color: #fff; -webkit-text-stroke: 20px #0b0d11; paint-order: stroke fill; stroke-linejoin: round; white-space: nowrap; }
+.telop em { font-style: normal; color: #ffe04a; }
+
+/* ---- 実画面スクショのモックアップ枠 ---- */
+.with-shot h2 { font-size: calc(var(--s) * 58px); }
+.device { width: min(100%, calc(var(--s) * 88%)); margin: 0 auto; border-radius: 28px; overflow: hidden; background: #fff; border: 3px solid #c9ccd3; box-shadow: 0 30px 60px -14px rgb(0 0 0 / .5), 0 8px 18px rgb(0 0 0 / .2); }
+.theme-dark .device { border-color: #3a4250; box-shadow: 0 30px 70px -10px rgb(0 0 0 / .9), 0 0 0 1px rgb(255 255 255 / .06); }
+.bar { display: flex; align-items: center; gap: 12px; height: 62px; padding: 0 24px; background: #e9ebef; color: #4a505b; font-size: 25px; font-weight: 600; white-space: nowrap; }
+.bar i { flex: none; width: 16px; height: 16px; border-radius: 50%; background: #b9bec8; }
+.bar span { flex: 1; min-width: 0; margin-left: 10px; overflow: hidden; text-overflow: ellipsis; }
+.bar b { font-weight: 600; }
+.device img { display: block; width: 100%; aspect-ratio: 8 / 7; object-fit: cover; object-position: top; }
+.with-shot { gap: 36px; padding-bottom: 40px; }
+.short .with-shot { gap: 22px; padding-bottom: 34px; }
+.short .with-shot h2 { font-size: calc(var(--s) * 50px); text-align: center; }
+.short .device { width: calc(var(--s) * 76%); }
+.short .device img { aspect-ratio: 8 / 5; }
+
+/* ---- コメント誘導のキーワード ---- */
+.link mark { background: var(--on-accent); color: var(--accent); padding: 0 .3em; margin-right: .2em; border-radius: 12px; }
+
+/* ---- 動画: 固定の見出しと、冒頭2秒の強調 ---- */
+.ghost { visibility: hidden; }
+.headline { width: 1080px; height: 300px; padding: 190px 84px 0; justify-content: flex-start; }
+.opening { --pad: 116px; }
+.opening h1 { font-size: calc(var(--s) * 136px); line-height: 1.18; }
+.telop.big p { font-size: calc(var(--s) * 92px); -webkit-text-stroke-width: 24px; }
+
+/* ---- ダーク: 塗りつぶしは使わず、黒〜濃紺の面に強調色の線と文字だけを置く ---- */
+.theme-dark .panel { background: var(--raise); color: var(--ink); border-top: 8px solid var(--accent); }
+.theme-dark .panel svg { stroke: var(--accent); }
+.theme-dark .cta { background: var(--bg); color: var(--ink); }
+.theme-dark .cta .top, .theme-dark .cta .foot { color: var(--sub); }
+.theme-dark .cta .pr { color: var(--ink); }
+.theme-dark .cta .save { stroke: var(--accent); }
+.theme-dark .cta .link { border-top-color: var(--accent); }
+.theme-dark .cta .dots i { background: var(--line); }
+.theme-dark .cta .dots i.on { background: var(--accent); }
+.theme-dark .link mark { background: var(--accent); color: var(--on-accent); }
+.theme-dark .base { background: var(--raise); border-top: 8px solid var(--accent); }
+.theme-dark .telop em { color: var(--accent); }

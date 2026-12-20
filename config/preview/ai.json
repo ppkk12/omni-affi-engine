@@ -1,0 +1,293 @@
+{
+ "offerId": "ai-minutes-sample",
+ "content": {
+  "carousel": {
+   "cover": {
+    "kicker": "会議が多い会社員へ",
+    "title": "その議事録、まだ手で書いてる？",
+    "subtitle": "録音から要約までの流れと弱点"
+   },
+   "slides": [
+    {
+     "layout": "compare",
+     "heading": "議事録の作り方",
+     "compare": {
+      "leftLabel": "手書き",
+      "rightLabel": "AI議事録",
+      "rows": [
+       {
+        "label": "作業",
+        "left": "手で清書",
+        "right": "自動で要約"
+       },
+       {
+        "label": "担当者",
+        "left": "書き漏れる",
+        "right": "一覧で残る"
+       }
+      ]
+     }
+    },
+    {
+     "layout": "steps",
+     "heading": "録音後の流れ",
+     "items": [
+      "会議を録音する",
+      "約3分待つ",
+      "人名だけ直す"
+     ]
+    },
+    {
+     "layout": "number",
+     "heading": "無料で試せる範囲",
+     "number": {
+      "value": "300",
+      "unit": "分",
+      "caption": "月ごとの文字起こし"
+     }
+    },
+    {
+     "layout": "bullets",
+     "heading": "向かない人もいる",
+     "items": [
+      "録音の同意が取れない",
+      "専門用語がかなり多い"
+     ]
+    }
+   ]
+  },
+  "video": {
+   "title": "会議のあとに議事録を書いている人へ",
+   "scenes": [
+    {
+     "visual": {
+      "layout": "hook",
+      "heading": "その議事録、まだ手で書いてる？"
+     },
+     "lines": [
+      {
+       "text": "その議事録、まだ\n手で書いていますか",
+       "emphasis": [
+        "手で"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "number",
+      "heading": "会議60分の要約が",
+      "number": {
+       "value": "3",
+       "unit": "分",
+       "caption": "ほどで完成する"
+      }
+     },
+     "lines": [
+      {
+       "text": "60分の会議の要約が\n約3分で終わります",
+       "emphasis": [
+        "約3分"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "steps",
+      "heading": "やることは2つ",
+      "items": [
+       "会議を録音する",
+       "要約を待つ"
+      ]
+     },
+     "lines": [
+      {
+       "text": "やることは会議の\n録音を始めるだけです",
+       "emphasis": [
+        "録音"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "bullets",
+      "heading": "自動で残るもの",
+      "items": [
+       "全文の文字起こし",
+       "会議の要約"
+      ]
+     },
+     "lines": [
+      {
+       "text": "文字起こしも要約も\n自動で作られます",
+       "emphasis": [
+        "自動"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "compare",
+      "heading": "議事録の作り方",
+      "compare": {
+       "leftLabel": "手書き",
+       "rightLabel": "AI議事録",
+       "rows": [
+        {
+         "label": "作業",
+         "left": "手で清書",
+         "right": "自動で要約"
+        },
+        {
+         "label": "担当者",
+         "left": "書き漏れる",
+         "right": "一覧で残る"
+        }
+       ]
+      }
+     },
+     "lines": [
+      {
+       "text": "誰が何をやるのかも\n一覧で残ります",
+       "emphasis": [
+        "一覧"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "hook",
+      "heading": "聞き逃しは、あとで検索"
+     },
+     "lines": [
+      {
+       "text": "聞き逃した発言は\nあとから検索できます",
+       "emphasis": [
+        "検索"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "number",
+      "heading": "無料で試せる範囲",
+      "number": {
+       "value": "300",
+       "unit": "分",
+       "caption": "ひと月の文字起こし"
+      }
+     },
+     "lines": [
+      {
+       "text": "無料プランでも\n月300分まで使えます",
+       "emphasis": [
+        "月300分"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "number",
+      "heading": "有料プランの月額",
+      "number": {
+       "value": "1,480",
+       "unit": "円",
+       "caption": "税込の価格"
+      }
+     },
+     "lines": [
+      {
+       "text": "有料プランは月額\n1,480円です",
+       "emphasis": [
+        "1,480円"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "bullets",
+      "heading": "手直しがいる所",
+      "items": [
+       "人の名前",
+       "専門用語"
+      ]
+     },
+     "lines": [
+      {
+       "text": "ただし人名や専門用語は\n手直しが必要です",
+       "emphasis": [
+        "手直し"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "steps",
+      "heading": "録音する前に",
+      "items": [
+       "参加者に伝える",
+       "同意をもらう"
+      ]
+     },
+     "lines": [
+      {
+       "text": "録音する前に参加者の\n同意も取りましょう",
+       "emphasis": [
+        "同意"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "hook",
+      "heading": "週3回以上なら試す価値あり"
+     },
+     "lines": [
+      {
+       "text": "週3回以上会議がある人は\n試す価値があります",
+       "emphasis": [
+        "週3回以上"
+       ]
+      }
+     ]
+    },
+    {
+     "visual": {
+      "layout": "steps",
+      "heading": "最初の試し方",
+      "items": [
+       "短い打ち合わせを選ぶ",
+       "無料プランで録音"
+      ]
+     },
+     "lines": [
+      {
+       "text": "まずは短い打ち合わせ\nひとつで十分です",
+       "emphasis": [
+        "ひとつ"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "caption": "会議が終わってから、また議事録のために残っていませんか。\n\n録音しておけば、60分の会議の要約が約3分でできます。誰が何をやるかも一覧で残るので、あとで聞き直す手間が減ります。\n\n人名や専門用語は手直しが必要です。録音の同意が取れない会議が多い人には向きません。\n\n無料プランは月300分まで。まず短い打ち合わせで試すのが安全です。",
+  "hashtags": [
+   "議事録",
+   "会議",
+   "AIツール",
+   "仕事効率化",
+   "会社員",
+   "文字起こし"
+  ]
+ }
+}

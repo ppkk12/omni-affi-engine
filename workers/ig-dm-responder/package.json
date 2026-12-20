@@ -1,0 +1,21 @@
+{
+  "name": "ig-dm-responder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Instagramのコメントに反応して、案件リンクをDMで返す Cloudflare Worker",
+  "scripts": {
+    "test": "tsc --noEmit && vitest run",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "esbuild": "^0.28.2",
+    "miniflare": "^5.20261216.0",
+    "typescript": "5.9",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
+  }
+}
