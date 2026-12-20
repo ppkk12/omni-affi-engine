@@ -1,5 +1,5 @@
 /**
- * YouTube のリフレッシュトークンを取得する。手元のPCで1回だけ実行する。
+ * YouTube のリフレッシュトークンを取得し、.env に保存する。手元のPCで1回だけ実行する。
  * 使い方: .env に YT_CLIENT_ID / YT_CLIENT_SECRET を書いて npm run youtube:auth
  */
 import { createHash, randomBytes } from 'node:crypto';
@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { loadConfig, loadEnvFile } from '../config.ts';
 import { requestJson } from '../lib/http.ts';
+import { saveEnv } from './env-file.ts';
 
 loadEnvFile();
 const cfg = loadConfig();
@@ -49,4 +50,5 @@ const token = await requestJson<{ refresh_token?: string }>(`${cfg.YT_OAUTH_BASE
   body: new URLSearchParams({ client_id: cfg.YT_CLIENT_ID, client_secret: cfg.YT_CLIENT_SECRET, code, code_verifier: verifier, grant_type: 'authorization_code', redirect_uri: redirect }),
 });
 if (!token.refresh_token) throw new Error('リフレッシュトークンが返されませんでした。Googleアカウントの「サードパーティのアクセス」から一度解除して、やり直してください');
-console.log(`YT_REFRESH_TOKEN に設定する値（他人に見せないこと）:\n\n${token.refresh_token}\n`);
+await saveEnv('YT_REFRESH_TOKEN', token.refresh_token);
+console.log('YT_REFRESH_TOKEN を .env に保存しました');

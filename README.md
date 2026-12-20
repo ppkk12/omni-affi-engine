@@ -62,7 +62,7 @@ npm run preview
 - [ ] [Google Cloud](https://console.cloud.google.com/) でプロジェクトを作り、「YouTube Data API v3」を有効にする
 - [ ] OAuth同意画面を作り、公開ステータスを**「本番環境」**にする（「テスト」のままだとトークンが7日で失効します）
 - [ ] 認証情報 → OAuthクライアントID →「デスクトップアプリ」→ `YT_CLIENT_ID` / `YT_CLIENT_SECRET`
-- [ ] 2つの値を `.env` に書いて `npm run youtube:auth` → 表示された値を `YT_REFRESH_TOKEN`
+- [ ] 2つの値を `.env` に書いて `npm run youtube:auth` （`YT_REFRESH_TOKEN` は自動で保存される）
 
 ### 6. 案件
 - [ ] 提携前でも、`config/offers.json` に入っている無料ネタ9件だけで投稿を始められる
@@ -75,7 +75,7 @@ npm run preview
 - [ ] `workers/ig-dm-responder/README.md` の手順でWorkerを公開する。Metaのアプリ審査が必要になるので、投稿が安定してからで構いません
 
 ### 8. 登録と確認
-- [ ] Settings → Secrets and variables → Actions で、認証情報を **Secrets**、`MODE`・`CHANNELS`・`BRAND_NAME` を **Variables** に登録（一覧は `.env.example`）
+- [ ] Settings → Secrets and variables → Actions で、認証情報を **Secrets**、`MODE`・`CHANNELS`・`BRAND_NAME` を **Variables** に登録（一覧は `.env.example`）。`.env` から一括で登録するなら `npm run github:secrets <所有者/リポジトリ>`（一覧の項目だけを送る）
 - [ ] 手元の `.env` にも書き、`npm run doctor` がすべて `OK` になるか確認
 - [ ] Actions → autopilot → Run workflow を `dry` で実行し、生成物をダウンロードして確認
 - [ ] `MODE=approval` のまま1〜2週間運用し、問題がなければ `autopilot` に切り替える

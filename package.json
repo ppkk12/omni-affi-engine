@@ -15,6 +15,7 @@
     "doctor": "tsx src/index.ts doctor",
     "instagram:id": "tsx src/tools/instagram-id.ts",
     "youtube:auth": "tsx src/tools/youtube-auth.ts",
+    "github:secrets": "tsx src/tools/github-secrets.ts",
     "bgm": "tsx src/tools/make-bgm.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
