@@ -47,6 +47,8 @@ npm run preview
 ### 3. Discord
 - [ ] 通知用チャンネルの設定 → 連携サービス → ウェブフックを作成 → URLを `DISCORD_WEBHOOK_URL`
 
+> Windowsでは `pwsh -File scripts/copy-keys.ps1` を動かしておくと、Google・Gemini・Discordのキーをブラウザでコピーするだけで `.env` に保存されます。Instagramのトークンは `-Instagram` を付けます。
+
 ### 4. Instagram
 - [ ] アカウントを**プロアカウント**（ビジネスかクリエイター）に切り替える
 - [ ] [Meta for Developers](https://developers.facebook.com/apps/) でアプリを作り、ユースケース「Instagramでメッセージとコンテンツを管理」を選ぶ
