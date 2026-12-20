@@ -23,6 +23,14 @@ export function classifyGraph(status: number, body: string): ApiErrorKind {
   return kindFromStatus(status);
 }
 
+/**
+ * Metaのアプリには2方式あり、トークンの頭で見分けられる。
+ * IG… は Instagram ログイン（graph.instagram.com、60日ごとに延長）、
+ * それ以外は統合ログイン（graph.facebook.com、期限はMetaの設定で決まり延長APIの対象外）。
+ */
+export const isInstagramLoginToken = (token: string | undefined): boolean => !!token?.startsWith('IG');
+export const graphBase = (cfg: Config): string => cfg.IG_API_BASE ?? (isInstagramLoginToken(cfg.IG_ACCESS_TOKEN) ? 'https://graph.instagram.com' : 'https://graph.facebook.com');
+
 interface Published {
   id: string;
   url: string | undefined;
@@ -35,7 +43,7 @@ export class Instagram {
   }
 
   private call<T>(method: 'GET' | 'POST', path: string, params: Record<string, unknown>, retries = 0): Promise<T> {
-    const url = new URL(`${this.cfg.IG_API_BASE}/${this.cfg.IG_API_VERSION}/${path}`);
+    const url = new URL(`${graphBase(this.cfg)}/${this.cfg.IG_API_VERSION}/${path}`);
     if (method === 'GET') for (const [k, v] of Object.entries(params)) url.searchParams.set(k, String(v));
     return requestJson<T>(url, {
       service: 'Instagram',
@@ -107,9 +115,18 @@ export class Instagram {
 
   whoami = (): Promise<{ username?: string }> => this.call('GET', this.cfg.IG_USER_ID!, { fields: 'username' }, 1);
 
+  /** このトークンで投稿できるアカウントの一覧 */
+  async accounts(): Promise<{ id: string; username: string }[]> {
+    if (isInstagramLoginToken(this.cfg.IG_ACCESS_TOKEN)) {
+      const me = await this.call<{ user_id: string; username: string }>('GET', 'me', { fields: 'user_id,username' }, 1);
+      return [{ id: String(me.user_id), username: me.username }];
+    }
+    return (await this.call<{ data: { id: string; username: string }[] }>('GET', 'me/assigned_instagram_accounts', { fields: 'id,username' }, 1)).data;
+  }
+
   /** 60日で失効する長期トークンを延長する（Instagram Login のトークンだけが対象） */
   async refreshToken(): Promise<{ token: string; expiresInDays: number }> {
-    const url = new URL(`${this.cfg.IG_API_BASE}/refresh_access_token`);
+    const url = new URL(`${graphBase(this.cfg)}/refresh_access_token`);
     url.search = new URLSearchParams({ grant_type: 'ig_refresh_token', access_token: this.cfg.IG_ACCESS_TOKEN! }).toString();
     const r = await requestJson<{ access_token: string; expires_in: number }>(url, { service: 'Instagram', retries: 2, classify: classifyGraph });
     return { token: r.access_token, expiresInDays: Math.floor(r.expires_in / 86_400) };

@@ -3,7 +3,7 @@ import { exec } from './lib/exec.ts';
 import { log } from './lib/log.ts';
 import { daysSince, type Store } from './lib/state.ts';
 import { Discord } from './posters/discord.ts';
-import { Instagram } from './posters/instagram.ts';
+import { Instagram, isInstagramLoginToken } from './posters/instagram.ts';
 
 /** 期限切れの下書きを失効させ、まだ必要なメディアのIDを返す */
 export async function expireDrafts(cfg: Config, store: Store, now = new Date()): Promise<string[]> {
@@ -26,7 +26,7 @@ export async function expireDrafts(cfg: Config, store: Store, now = new Date()):
 
 /** Instagram の長期トークンを延長し、GitHub Secret を差し替える */
 export async function refreshInstagramToken(cfg: Config): Promise<void> {
-  if (!cfg.IG_ACCESS_TOKEN || !cfg.IG_API_BASE.includes('graph.instagram.com')) {
+  if (!cfg.IG_ACCESS_TOKEN || !isInstagramLoginToken(cfg.IG_ACCESS_TOKEN)) {
     log.info('Instagram Login のトークンではないため、延長は不要です');
     return;
   }

@@ -32,7 +32,8 @@ const EnvSchema = z.object({
 
   IG_USER_ID: z.string().optional(),
   IG_ACCESS_TOKEN: z.string().optional(),
-  IG_API_BASE: z.url().default('https://graph.instagram.com'),
+  /** 省略時はトークンの種類から決まる（posters/instagram.ts の graphBase） */
+  IG_API_BASE: z.url().optional(),
   IG_API_VERSION: z.string().default('v27.0'),
   IG_HASHTAG_LIMIT: int(5),
   IG_AI_LABEL: bool(true),

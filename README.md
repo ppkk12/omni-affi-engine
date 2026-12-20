@@ -49,13 +49,12 @@ npm run preview
 
 ### 4. Instagram
 - [ ] アカウントを**プロアカウント**（ビジネスかクリエイター）に切り替える
-- [ ] [Meta for Developers](https://developers.facebook.com/apps/) でアプリを作り、「Instagram API with Instagram login」を追加する
-- [ ] 自分のアカウントを追加し、権限 `instagram_business_basic` / `instagram_business_content_publish` / `instagram_business_manage_insights` でトークンを生成 → `IG_ACCESS_TOKEN`
-- [ ] 次を実行し、表示された `user_id` を `IG_USER_ID` にする
-  ```powershell
-  $t = Read-Host "IG_ACCESS_TOKEN"; Invoke-RestMethod "https://graph.instagram.com/v27.0/me?fields=user_id,username" -Headers @{Authorization="Bearer $t"}
-  ```
-- [ ] トークンは**60日で失効**します。自動延長するには、このリポジトリだけを対象に「Secrets: Read and write」を付けた [fine-grained PAT](https://github.com/settings/personal-access-tokens/new) を `GH_SECRETS_PAT` に登録する
+- [ ] [Meta for Developers](https://developers.facebook.com/apps/) でアプリを作り、ユースケース「Instagramでメッセージとコンテンツを管理」を選ぶ
+- [ ] 同じ画面の「API setup with Unified login」で、ビジネスポートフォリオをリンクし、自分のアカウントをInstagramテスターとして追加する。招待はInstagramの「アプリのウェブサイトへのアクセス許可」で承認する
+- [ ] 権限 `instagram_basic` / `instagram_content_publish` / `instagram_manage_insights` でトークンを生成 → `IG_ACCESS_TOKEN`
+- [ ] `npm run instagram:id` で `IG_USER_ID` を `.env` に書き込む
+- [ ] トークンの期限はMetaの設定で決まる。切れると投稿が止まってDiscordに通知が届くので、生成し直して差し替える
+- [ ] 以前の「Instagram login」方式（`IG` で始まるトークン）もそのまま使える。こちらは**60日で失効**します。自動延長するには、このリポジトリだけを対象に「Secrets: Read and write」を付けた [fine-grained PAT](https://github.com/settings/personal-access-tokens/new) を `GH_SECRETS_PAT` に登録する
 
 ### 5. YouTube
 - [ ] [Google Cloud](https://console.cloud.google.com/) でプロジェクトを作り、「YouTube Data API v3」を有効にする

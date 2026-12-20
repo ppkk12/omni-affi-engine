@@ -13,6 +13,7 @@
     "dry": "tsx src/index.ts run --dry",
     "preview": "tsx src/index.ts preview",
     "doctor": "tsx src/index.ts doctor",
+    "instagram:id": "tsx src/tools/instagram-id.ts",
     "youtube:auth": "tsx src/tools/youtube-auth.ts",
     "bgm": "tsx src/tools/make-bgm.ts",
     "typecheck": "tsc --noEmit",

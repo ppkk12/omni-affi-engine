@@ -6,7 +6,7 @@ import { ApiError } from '../src/lib/errors.ts';
 import { redact } from '../src/lib/log.ts';
 import { Store } from '../src/lib/state.ts';
 import { Discord } from '../src/posters/discord.ts';
-import { Instagram, classifyGraph } from '../src/posters/instagram.ts';
+import { Instagram, graphBase, classifyGraph } from '../src/posters/instagram.ts';
 import { assertNotKilled, trip } from '../src/posters/killswitch.ts';
 import { YouTube, classifyYouTube } from '../src/posters/youtube.ts';
 import { publishDraft } from '../src/publish.ts';
@@ -153,5 +153,21 @@ describe('投稿の制御', () => {
     const [h] = await t.store.history();
     await t.store.upsertHistory({ ...h!, status: 'rejected' });
     await expect(t.run()).rejects.toThrow(/rejected/);
+  });
+});
+
+describe('Instagram の2つのログイン方式', () => {
+  it('接続先はトークンの種類で決まり、明示した値があればそちらを使う', () => {
+    const base = (o: Record<string, string>) => graphBase(testConfig(o));
+    expect(base({ IG_ACCESS_TOKEN: 'IGAAx' })).toBe('https://graph.instagram.com');
+    expect(base({ IG_ACCESS_TOKEN: 'EAAx' })).toBe('https://graph.facebook.com');
+    expect(base({ IG_ACCESS_TOKEN: 'EAAx', IG_API_BASE: 'http://localhost:1' })).toBe('http://localhost:1');
+  });
+  it('どちらの方式でも、投稿できるアカウントを取得できる', async () => {
+    const s = await mockServer((r, res) => reply(res, 200, r.path.includes('assigned_instagram_accounts') ? { data: [{ id: '7', username: 'u' }] } : { user_id: 8, username: 'u' }));
+    const get = (token: string) => new Instagram(testConfig({ IG_API_BASE: s.url, IG_ACCESS_TOKEN: token })).accounts();
+    expect(await get('EAAx')).toEqual([{ id: '7', username: 'u' }]);
+    expect(await get('IGAAx')).toEqual([{ id: '8', username: 'u' }]);
+    await s.close();
   });
 });
